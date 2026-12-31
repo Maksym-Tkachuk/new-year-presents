@@ -7,7 +7,7 @@ import { PresentArt } from "@/components/PresentBox";
 import { content } from "@/config/content";
 import styles from "./Game.module.css";
 import { basketPoint, dropPoint, fallPosition, LANES, positionAt, SCREEN, type Lane } from "./lanes";
-import type { FallingPresent, Landing, Slot } from "./useCatchGame";
+import type { Catch, FallingPresent, Landing, Slot } from "./useCatchGame";
 
 const CENTER = SCREEN.width / 2;
 const SIZE = 30;
@@ -55,21 +55,21 @@ function Runaway({ present, lane }: Landing) {
   );
 }
 
-/** "+1" floating up from the basket. */
-function PlusOne({ lane }: { lane: Lane }) {
+/** "+1" floating up from the basket, or "×3" for three catches in a row. */
+function PlusOne({ lane, combo }: Catch) {
   const { x, y } = basketPoint(lane);
   return (
     <motion.text
       x={x}
       textAnchor="middle"
-      fontSize="22"
+      fontSize={20 + Math.min(combo, 7) * 2}
       fontWeight="800"
       fill="var(--color-lcd-ink)"
       initial={{ y: y - 26, opacity: 1, scale: 0.4 }}
       animate={{ y: y - 62, opacity: [1, 1, 0], scale: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
-      +1
+      {combo > 1 ? `×${combo}` : "+1"}
     </motion.text>
   );
 }
@@ -117,7 +117,7 @@ type GameDisplayProps = {
   santaLane: Lane;
   falling: FallingPresent[];
   slots: Slot[];
-  catches: Landing[];
+  catches: Catch[];
   runaways: Landing[];
 };
 
@@ -161,7 +161,7 @@ export function GameDisplay({ lane, santaLane, falling, slots, catches, runaways
         <Runaway key={landing.present} {...landing} />
       ))}
       {lastCatch && <CatchSpark key={lastCatch.present} lane={lastCatch.lane} />}
-      {lastCatch && <PlusOne key={`plus-${lastCatch.present}`} lane={lastCatch.lane} />}
+      {lastCatch && <PlusOne key={`plus-${lastCatch.present}`} {...lastCatch} />}
 
       <motion.g
         initial={false}

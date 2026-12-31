@@ -223,9 +223,14 @@
     @apply mt-5 max-w-md;
   }
 
-  .wolf,
   .santa {
     @apply hidden;
+  }
+
+  /* In the free corner, next to the button */
+  .wolf {
+    @apply absolute right-[6%] -bottom-2;
+    height: 46svh;
   }
 
   .buddy {

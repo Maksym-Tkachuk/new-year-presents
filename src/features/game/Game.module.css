@@ -6,7 +6,7 @@
 }
 
 .intro {
-  @apply w-full max-w-md px-3 text-center;
+  @apply w-full max-w-md px-3 text-center md:max-w-2xl;
 }
 
 .title {
@@ -34,7 +34,8 @@
 }
 
 .bezel {
-  @apply w-full overflow-hidden border-[10px] border-ink rounded-[1.25rem];
+  @apply w-full cursor-pointer overflow-hidden border-[10px] border-ink rounded-[1.25rem];
+  touch-action: manipulation;
   grid-area: screen;
 }
 
@@ -146,6 +147,26 @@
 
   .display {
     height: calc(100svh - 7.5rem);
+  }
+}
+
+/* Short phones: the buttons matter more than the title, and the sound button needs its corner */
+@media (orientation: portrait) and (max-height: 640px) {
+  .screen {
+    @apply gap-3 py-3;
+  }
+
+  .title {
+    @apply sr-only;
+  }
+
+  .howTo {
+    @apply mt-0 px-10;
+    font-size: var(--font-size-note);
+  }
+
+  .device {
+    @apply gap-y-3 p-3 pb-5;
   }
 }
 

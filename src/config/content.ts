@@ -42,7 +42,14 @@ export const content = {
   },
   tree: {
     title: "Вибери один подарунок",
-    sayTitle: "Хо-хо-хо! Вибери один подарунок",
+    /** What Santa says: the first line by himself, the next ones when he is tapped. */
+    sayings: [
+      "Хо-хо-хо! Вибери один подарунок",
+      "Подзвони в кульки, кожна звучить по-своєму",
+      "Торкни зірку, і вогники затанцюють",
+      "Мандарини вже стиглі. Струси один!",
+    ],
+    star: "Зірка. Натисни, щоб змінити вогники",
     santa: "Санта. Натисни, щоб він підказав, що робити",
     peeks: (peeks: number) => `${HOST.dative} надіслано ${formatPoints(peeks)} бала`,
   },
@@ -66,6 +73,9 @@ export const content = {
     another: "Хочу інший",
   },
   finale: {
+    knock: "Постукай по подарунку",
+    knockMore: (left: number) => (left > 1 ? "Ще!" : "Ще разок!"),
+    again: "Подарунок. Натисни, щоб посипалося конфеті",
     title: `Подарунок твій, ${GUEST.vocative}!`,
     sendCard: `Надіслати ${HOST.dative}`,
     saved: "Листівку збережено на пристрій. Додай її до повідомлення в Telegram.",

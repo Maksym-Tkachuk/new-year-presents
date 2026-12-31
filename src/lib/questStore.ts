@@ -11,6 +11,8 @@ export type Quest = {
   caught: number[];
   peeked: number[];
   chosen: number | null;
+  /** The chosen present has been opened: next visits show the gift straight away. */
+  opened: boolean;
 };
 
 const STORAGE_KEY = "new-year-presents";
@@ -22,6 +24,7 @@ const EMPTY: Quest = {
   caught: [],
   peeked: [],
   chosen: null,
+  opened: false,
 };
 
 const listeners = new Set<() => void>();
@@ -92,3 +95,5 @@ export function markPeeked(present: number) {
 export function choosePresent(present: number) {
   update({ phase: "finale", chosen: present });
 }
+
+export const markOpened = () => update({ opened: true });

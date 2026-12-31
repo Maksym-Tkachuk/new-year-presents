@@ -250,3 +250,64 @@
     animation: none;
   }
 }
+
+/* Lights glow over the ornaments but must not catch their touches */
+.bulb,
+.starGlow {
+  pointer-events: none;
+}
+
+/* Things to touch on the tree */
+.ornament,
+.star {
+  @apply cursor-pointer outline-none;
+}
+
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.star:hover {
+  transform: scale(1.12) rotate(8deg);
+}
+
+.star:active {
+  transform: scale(0.85);
+}
+
+.star:focus-visible {
+  filter: drop-shadow(0 0 6px #fff);
+}
+
+.tree[data-lights="party"] .bulb {
+  animation-duration: 0.55s;
+}
+
+.tree[data-lights="rainbow"] .bulb {
+  animation: rainbow 2.4s linear infinite;
+}
+
+@keyframes rainbow {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree[data-lights] .bulb {
+    animation: none;
+  }
+}
+
+/* The sound button sits in the right corner of narrow screens */
+@media (max-width: 359px) {
+  .intro {
+    @apply self-start px-0;
+  }
+
+  .points {
+    @apply mt-0;
+  }
+}

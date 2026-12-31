@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useAnimate } from "motion/react";
-import { useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent, type PointerEvent } from "react";
 import { content } from "@/config/content";
 import styles from "./Game.module.css";
 import { GameDisplay } from "./GameDisplay";
@@ -49,6 +49,14 @@ export function GameScreen({ total, onKeep }: GameScreenProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  /** Touching a corner of the game screen works like the button for that corner. */
+  const onScreenTouch = (event: PointerEvent<HTMLDivElement>) => {
+    if (status === "over") return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const side = event.clientX < left + width / 2 ? "left" : "right";
+    moveTo(laneAt(side, event.clientY < top + height / 2 ? "up" : "down"));
+  };
+
   return (
     <main className={styles.screen}>
       <div className={styles.intro}>
@@ -59,7 +67,7 @@ export function GameScreen({ total, onKeep }: GameScreenProps) {
       </div>
 
       <div className={styles.device} data-status={status}>
-        <div ref={bezel} className={styles.bezel}>
+        <div ref={bezel} className={styles.bezel} data-silent onPointerDown={onScreenTouch}>
           <GameDisplay {...game} />
         </div>
         <p className={styles.score} aria-hidden="true">

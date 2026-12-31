@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { motion, useAnimate } from "motion/react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Button } from "@/components/Button";
 import { PlaneIcon } from "@/components/Button/PlaneIcon";
 import { ShareButton } from "@/components/Button/ShareButton";
@@ -10,17 +10,23 @@ import { GiftReveal } from "@/components/PresentBox/GiftReveal";
 import { presentDesign } from "@/components/PresentBox/designs";
 import { content } from "@/config/content";
 import { GIFTS } from "@/config/gifts";
-import { celebrate, fireworks } from "@/lib/confetti";
+import { celebrate, fireworks, popAt } from "@/lib/confetti";
+import { buzz } from "@/lib/haptics";
 import { playSound } from "@/lib/sound";
-import type { Quest } from "@/lib/questStore";
+import { markOpened, type Quest } from "@/lib/questStore";
 import { makeGiftCard } from "@/lib/giftCard";
 import { shareGiftCard } from "@/lib/share";
 import styles from "./Finale.module.css";
 
-const OPENS_AFTER_MS = 1500;
+/** Knocks it takes to open the present. */
+const KNOCKS = 3;
 
 export function FinaleScreen({ quest, chosen }: { quest: Quest; chosen: number }) {
-  const [open, setOpen] = useState(false);
+  const open = quest.opened;
+  const [knocks, setKnocks] = useState(0);
+  // On a repeated visit the others are long gone.
+  const [firstVisit] = useState(!open);
+  const [box, animateBox] = useAnimate<HTMLDivElement>();
   const [card, setCard] = useState<File | null>(null);
   const [saved, setSaved] = useState(false);
   const gift = GIFTS[quest.contents[chosen]];
@@ -44,25 +50,49 @@ export function FinaleScreen({ quest, chosen }: { quest: Quest; chosen: number }
   };
 
   useEffect(() => {
-    const timers = [
-      window.setTimeout(() => others.length > 0 && playSound("skitter"), 350),
-      window.setTimeout(() => {
-        setOpen(true);
-        celebrate();
-        playSound("fanfare");
-      }, OPENS_AFTER_MS),
-      window.setTimeout(celebrate, OPENS_AFTER_MS + 900),
-      ...[0, 1, 2, 3, 4, 5].map((shot) => window.setTimeout(fireworks, OPENS_AFTER_MS + 1700 + shot * 1100)),
-    ];
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    if (!firstVisit || others.length === 0) return;
+    const timer = window.setTimeout(() => playSound("skitter"), 350);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the screen opens
   }, []);
+
+  // The show starts when the lid flies off, and in short form on a repeated visit.
+  useEffect(() => {
+    if (!open) return;
+    const shots = firstVisit ? [1700, 2800, 3900, 5000, 6100, 7200] : [700, 1700];
+    const timers = shots.map((delay) => window.setTimeout(fireworks, delay));
+    if (firstVisit) timers.push(window.setTimeout(celebrate, 900));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [open, firstVisit]);
+
+  const knock = (event: MouseEvent<HTMLButtonElement>) => {
+    const area = event.currentTarget.getBoundingClientRect();
+    popAt(area.left + area.width / 2, area.top + area.height / 2);
+    if (open) return playSound("twinkle");
+
+    const count = knocks + 1;
+    setKnocks(count);
+    buzz(20 * count);
+    if (count >= KNOCKS) {
+      markOpened();
+      celebrate();
+      playSound("fanfare");
+      return;
+    }
+    playSound("rattle");
+    const force = count * 7;
+    animateBox(
+      box.current,
+      { rotate: [0, -force, force, -force / 2, 0], scale: [1, 1 + count * 0.06, 0.94, 1] },
+      { duration: 0.45 },
+    );
+  };
 
   return (
     <main className={styles.screen}>
       {/* Everyone who wasn't chosen makes a run for it */}
       <div className={styles.runners} aria-hidden="true">
-        {others.map((present, index) => {
+        {firstVisit && others.map((present, index) => {
           const direction = index % 2 ? 1 : -1;
           return (
             <motion.div
@@ -84,7 +114,28 @@ export function FinaleScreen({ quest, chosen }: { quest: Quest; chosen: number }
         animate={{ scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 160, damping: 13 }}
       >
-        <GiftReveal present={chosen} gift={quest.contents[chosen]} open={open} nervous />
+        <div ref={box}>
+          <GiftReveal present={chosen} gift={quest.contents[chosen]} open={open} nervous />
+        </div>
+        <button
+          type="button"
+          className={styles.knock}
+          aria-label={open ? content.finale.again : content.finale.knock}
+          data-silent
+          onClick={knock}
+        />
+        {!open && (
+          <motion.p
+            key={knocks}
+            className={styles.hint}
+            role="status"
+            initial={{ scale: knocks === 0 ? 0 : 1.5 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 400, damping: 14, delay: knocks === 0 ? 1.2 : 0 }}
+          >
+            {knocks === 0 ? content.finale.knock : content.finale.knockMore(KNOCKS - knocks)}
+          </motion.p>
+        )}
       </motion.div>
 
       <motion.div

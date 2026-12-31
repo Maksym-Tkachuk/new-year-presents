@@ -1,5 +1,9 @@
-import type { RefObject } from "react";
+"use client";
+
+import { useState, type KeyboardEvent, type RefObject } from "react";
 import { content } from "@/config/content";
+import { fireworks } from "@/lib/confetti";
+import { Bauble, Mandarin } from "./Ornaments";
 import styles from "./Tree.module.css";
 
 const TIERS = [
@@ -61,6 +65,15 @@ const BULB_COLORS: Record<string, string> = {
   snow: "#ffffff",
 };
 
+/** Each touch of the star switches the lights to the next show. */
+const LIGHT_SHOWS = ["calm", "party", "rainbow"];
+
+const onEnter = (action: () => void) => (event: KeyboardEvent) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  action();
+};
+
 type ChristmasTreeProps = {
   className?: string;
   /** Santa leans out further while his speech bubble is open. */
@@ -71,12 +84,19 @@ type ChristmasTreeProps = {
 };
 
 export function ChristmasTree({ className, talking, onSantaClick, santaTop }: ChristmasTreeProps) {
+  const [show, setShow] = useState(0);
+  const nextShow = () => {
+    setShow((current) => (current + 1) % LIGHT_SHOWS.length);
+    fireworks();
+  };
+
   return (
     <svg
       viewBox="0 0 400 500"
       preserveAspectRatio="xMidYMax meet"
       className={className}
       overflow="visible"
+      data-lights={LIGHT_SHOWS[show]}
     >
       <defs>
         <linearGradient id="tree-a" x1="0" y1="0" x2="0" y2="1">
@@ -131,11 +151,7 @@ export function ChristmasTree({ className, talking, onSantaClick, santaTop }: Ch
           tabIndex={0}
           aria-label={content.tree.santa}
           onClick={onSantaClick}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
-            onSantaClick();
-          }}
+          onKeyDown={onEnter(onSantaClick)}
         >
           <path d="M-30 -12 C-26 -52 24 -56 32 -12Z" fill="#d42a45" />
           <path d="M-8 -46 C-34 -50 -46 -30 -44 -10" fill="none" stroke="#d42a45" strokeWidth="14" strokeLinecap="round" />
@@ -177,20 +193,20 @@ export function ChristmasTree({ className, talking, onSantaClick, santaTop }: Ch
         <polyline key={points} points={points} fill="none" stroke="#ffe9a8" strokeOpacity="0.55" strokeWidth="1.5" />
       ))}
       {MANDARINS.map(([x, y]) => (
-        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+        <Mandarin key={`${x}-${y}`} x={x} y={y}>
           <circle r="11" fill="url(#tree-mandarin)" />
           <path d="M0 -10 C2 -18 12 -18 14 -14 C10 -8 4 -8 0 -10Z" fill="#7fc36a" />
           <circle cx="-4" cy="-4" r="2.5" fill="#fff" opacity="0.75" />
-        </g>
+        </Mandarin>
       ))}
-      {BAUBLES.map(([x, y, color]) => (
-        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+      {BAUBLES.map(([x, y, color], index) => (
+        <Bauble key={`${x}-${y}`} x={x} y={y} note={index}>
           <path d="M0 -22 V-10" stroke="#ffe9a8" strokeWidth="1.2" />
           <rect x="-3" y="-12.5" width="6" height="4" rx="1" fill="#ffd75a" />
           <circle r="9.5" fill={color} />
           <circle r="9.5" fill="url(#tree-glass)" />
           <ellipse cx="-3.4" cy="-3.8" rx="2.6" ry="1.7" fill="#fff" opacity="0.85" transform="rotate(-30 -3.4 -3.8)" />
-        </g>
+        </Bauble>
       ))}
       {garland.map(({ x, y, bulb, delay }) => (
         <g
@@ -205,6 +221,14 @@ export function ChristmasTree({ className, talking, onSantaClick, santaTop }: Ch
         </g>
       ))}
       <circle className={styles.starGlow} cx="200" cy="54" r="80" fill="url(#tree-starglow)" />
+      <g
+        className={styles.star}
+        role="button"
+        tabIndex={0}
+        aria-label={content.tree.star}
+        onClick={nextShow}
+        onKeyDown={onEnter(nextShow)}
+      >
       <path
         d="M200 6 L208 34 L232 24 L218 46 L244 56 L217 62 L228 86 L205 72 L200 98 L195 72 L172 86 L183 62 L156 56 L182 46 L168 24 L192 34Z"
         fill="url(#tree-star)"
@@ -212,6 +236,7 @@ export function ChristmasTree({ className, talking, onSantaClick, santaTop }: Ch
         strokeWidth="1.5"
       />
       <circle cx="200" cy="54" r="9" fill="#fff" />
+      </g>
       {TWINKLES.map(([x, y, delay]) => (
         <path
           key={`${x}-${y}`}

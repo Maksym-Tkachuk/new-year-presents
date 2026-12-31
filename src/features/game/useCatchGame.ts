@@ -2,6 +2,7 @@
 
 import { motionValue, useAnimationFrame, type MotionValue } from "motion/react";
 import { useCallback, useRef, useState } from "react";
+import { buzz } from "@/lib/haptics";
 import { playSound } from "@/lib/sound";
 import { CATCHABLE_FROM, lowerLane, type Lane } from "./lanes";
 
@@ -19,6 +20,8 @@ export type FallingPresent = {
 };
 
 export type Landing = { present: number; lane: Lane };
+/** `combo` counts catches in a row, this one included. */
+export type Catch = Landing & { combo: number };
 
 const FIRST_DROP_MS = 700;
 const ENDING_MS = 1300;
@@ -72,7 +75,7 @@ export function useCatchGame(total: number) {
   const [santaLane, setSantaLane] = useState<Lane>(2);
   const [falling, setFalling] = useState<FallingPresent[]>([]);
   const [slots, setSlots] = useState<Slot[]>(() => newEngine(total).slots);
-  const [catches, setCatches] = useState<Landing[]>([]);
+  const [catches, setCatches] = useState<Catch[]>([]);
   const [runaways, setRunaways] = useState<Landing[]>([]);
 
   const reset = useCallback(() => {
@@ -88,6 +91,7 @@ export function useCatchGame(total: number) {
   const start = useCallback(() => {
     if (playing.current) return;
     engine.current = { ...newEngine(total), plan: planLanes(total) };
+    streak.current = 0;
     playing.current = true;
     setSantaLane(engine.current.plan[0]);
     setStatus("playing");
@@ -148,10 +152,17 @@ export function useCatchGame(total: number) {
       for (const { item, caught, at } of landed) {
         game.slots[item.present] = caught ? "caught" : "missed";
         streak.current = caught ? streak.current + 1 : 0;
-        if (caught) playSound("catch", 2 ** (Math.min(streak.current - 1, 7) / 12));
-        else playSound("miss");
         const landing = { present: item.present, lane: at };
-        (caught ? setCatches : setRunaways)((list) => [...list, landing]);
+        if (caught) {
+          const combo = streak.current;
+          playSound("catch", 2 ** (Math.min(combo - 1, 7) / 12));
+          buzz(15);
+          setCatches((list) => [...list, { ...landing, combo }]);
+        } else {
+          playSound("miss");
+          buzz([40, 40, 40]);
+          setRunaways((list) => [...list, landing]);
+        }
       }
       setFalling(game.live);
       setSlots(game.slots);

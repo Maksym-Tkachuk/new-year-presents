@@ -9,6 +9,17 @@
   @apply relative z-10 w-full max-w-sm;
 }
 
+/* Covers the whole present, so that it is easy to hit */
+.knock {
+  @apply absolute inset-0 z-30 rounded-sheet;
+}
+
+.hint {
+  @apply absolute inset-x-0 top-full mt-6 text-center font-display text-snow;
+  font-size: var(--font-size-heading);
+  text-shadow: 0 2px 12px rgb(3 6 24 / 0.8);
+}
+
 .words {
   @apply relative z-10 mt-4 flex w-full max-w-sm flex-col items-center gap-4 px-6 py-6 text-center text-ink rounded-sheet;
   background: linear-gradient(180deg, #fff, #e6eeff);

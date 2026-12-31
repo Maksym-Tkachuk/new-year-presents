@@ -51,8 +51,8 @@
 }
 
 .picture {
-  @apply relative mt-3 block w-full overflow-hidden bg-snow rounded-[0.625rem];
-  height: min(11rem, 24svh);
+  @apply relative mt-3 block aspect-square overflow-hidden bg-snow rounded-[0.625rem];
+  height: min(14rem, 27svh);
 }
 
 /* Light bursting out of the open box */

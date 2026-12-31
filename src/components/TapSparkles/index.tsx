@@ -20,7 +20,7 @@ export function TapSparkles() {
       const id = (nextId += 1);
       setBursts((list) => [...list.slice(-5), { id, x: event.clientX, y: event.clientY }]);
       window.setTimeout(() => setBursts((list) => list.filter((burst) => burst.id !== id)), 650);
-      if (!(event.target as Element).closest?.("button, [role=button]")) playSound("twinkle");
+      if (!(event.target as Element).closest?.("button, [role=button], [data-silent]")) playSound("twinkle");
     };
     window.addEventListener("pointerdown", onDown, true);
     return () => window.removeEventListener("pointerdown", onDown, true);

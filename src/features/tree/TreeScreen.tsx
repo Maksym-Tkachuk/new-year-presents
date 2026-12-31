@@ -59,6 +59,7 @@ type TreeScreenProps = {
 export function TreeScreen({ quest, onChoose }: TreeScreenProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const [bubble, setBubble] = useState<BubbleSpot | null>(null);
+  const [saying, setSaying] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
   const santaTop = useRef<SVGCircleElement>(null);
   const { caught, peeked } = quest;
@@ -119,7 +120,10 @@ export function TreeScreen({ quest, onChoose }: TreeScreenProps) {
             className={styles.tree}
             talking={bubble !== null}
             santaTop={santaTop}
-            onSantaClick={() => (bubble ? setBubble(null) : speak())}
+            onSantaClick={() => {
+              setSaying((current) => (current + 1) % content.tree.sayings.length);
+              speak();
+            }}
           />
         </motion.div>
 
@@ -131,6 +135,7 @@ export function TreeScreen({ quest, onChoose }: TreeScreenProps) {
               style={{ left: bubble.left, top: bubble.top, width: Math.min(BUBBLE_WIDTH, bubble.left + BUBBLE_WIDTH) }}
             >
               <motion.div
+                key={saying}
                 className={styles.bubble}
                 role="status"
                 style={{ transformOrigin: bubble.beside ? "100% 30%" : `${bubble.tail}px 100%` }}
@@ -139,7 +144,7 @@ export function TreeScreen({ quest, onChoose }: TreeScreenProps) {
                 exit={{ opacity: 0, scale: 0.3 }}
                 transition={{ type: "spring", stiffness: 380, damping: 22 }}
               >
-                <strong className={styles.bubbleTitle}>{content.tree.sayTitle}</strong>
+                <strong className={styles.bubbleTitle}>{content.tree.sayings[saying]}</strong>
                 <span className={styles.bubbleTail} style={bubble.beside ? undefined : { left: bubble.tail }} />
               </motion.div>
             </div>
