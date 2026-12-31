@@ -69,12 +69,22 @@ export function GiftReveal({ present, gift, open, nervous = false }: GiftRevealP
             transition={{ type: "spring", stiffness: 190, damping: 13, delay: wait + 0.22 }}
             role="status"
           >
-            <span className={styles.label}>{content.dialog.inside}</span>
-            <strong className={styles.gift}>{title}</strong>
+            <span className={styles.bulbs} aria-hidden="true" />
+            <span className={styles.bow} aria-hidden="true">
+              <svg viewBox="-60 -40 120 80">
+                <path d="M0 0 L26 36 L13 33 L6 40Z M0 0 L-26 36 L-13 33 L-6 40Z" fill="#8a1430" />
+                <path d="M0 0 C16 -42 62 -36 54 -4 C50 18 20 14 0 0 C-20 14 -50 18 -54 -4 C-62 -36 -16 -42 0 0Z" fill="#e8354f" stroke="#ff8a98" strokeWidth="1.5" />
+                <path d="M7 -2 C18 -22 42 -20 39 -5 C36 6 18 5 7 -2Z M-7 -2 C-18 -22 -42 -20 -39 -5 C-36 6 -18 5 -7 -2Z" fill="#7a0f26" />
+                <rect x="-10" y="-10" width="20" height="20" rx="7" fill="#ffd75a" />
+              </svg>
+            </span>
+            <span className="sr-only">{content.dialog.inside}</span>
+            <strong className={styles.gift} data-long={title.length > 16}>{title}</strong>
             {note && <span className={styles.note}>{note}</span>}
             {image && (
               <span className={styles.picture}>
-                <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH}${image}`} alt="" fill sizes="18rem" loading="eager" className="object-contain" />
+                <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH}${image}`} alt="" fill sizes="18rem" loading="eager" className="object-cover" />
+                <span className={styles.gloss} />
               </span>
             )}
           </motion.div>

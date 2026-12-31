@@ -19,6 +19,8 @@ export const content = {
     ],
     buddy: "Вовчик. Натисни, щоб він щось сказав",
     start: "Ловити подарунки",
+    countdown: "До Нового року",
+    days: (days: number) => `${days} дн.`,
   },
   game: {
     title: "Ну, постривай!",
@@ -60,11 +62,9 @@ export const content = {
     take: "Забрати цей подарунок",
     check: "Спершу глянути, що всередині",
     tollTitle: `Зазирнути коштує ${PRICE}`,
-    tollNote: `Надішли ${HOST.dative} ${PRICE} бала в Telegram і повертайся сюди відкривати.`,
-    send: `Надіслати ${HOST.dative} ${PRICE}`,
+    send: `Надіслати ${HOST.dative}`,
     sent: "Готово, відкривай!",
     sendAgain: "Надіслати ще раз",
-    copied: "Посилання скопійовано",
     inside: "Всередині",
     putBack: "Покласти назад",
     confirmTitle: "На 100% цей?",
@@ -77,20 +77,31 @@ export const content = {
     knockMore: (left: number) => (left > 1 ? "Ще!" : "Ще разок!"),
     again: "Подарунок. Натисни, щоб посипалося конфеті",
     title: `Подарунок твій, ${GUEST.vocative}!`,
+    globe: `Потруси кулю: що чекає у ${YEAR}?`,
+    /** The snow globe tells one of these for every shake. */
+    predictions: [
+      "Рік принесе подорож, про яку ти давно мрієш",
+      "Одне маленьке «так» обернеться великою радістю",
+      "Найтепліші обійми цього року вже зовсім поруч",
+      "Те, що здавалося складним, вийде з першого разу",
+      "На тебе чекає ранок, коли нікуди не треба поспішати",
+      "Хтось приготує тобі какао саме тоді, коли треба",
+      "Твоя ідея спрацює краще, ніж ти думаєш",
+      "Буде вечір, який захочеться згадувати весь рік",
+      "Удача ходить поруч. Вона в смугастих шкарпетках",
+      "Бажання, загадане сьогодні, вже збирається в дорогу",
+    ],
     sendCard: `Надіслати ${HOST.dative}`,
     saved: "Листівку збережено на пристрій. Додай її до повідомлення в Telegram.",
-    share: "Поділитися з друзями",
   },
   sound: {
     turnOn: "Увімкнути звук",
     turnOff: "Вимкнути звук",
   },
-  share: {
-    title: `З Новим ${YEAR} роком!`,
-    text: "Санта скидає подарунки. Спіймай і собі:",
-  },
   /** The golden ticket that pays for a look, on the site and in Telegram. */
   points: {
+    /** Name of the link under the picture in Telegram. */
+    link: `З Новим ${YEAR} роком!`,
     top: "Квиток на підглядання",
     amount: PRICE,
     to: `бала ${HOST.dative} від ${GUEST.genitive}`,
@@ -100,21 +111,13 @@ export const content = {
   card: {
     top: `Мій подарунок на ${YEAR}`,
     bottom: `${GUEST.name} вибрала собі під ялинкою`,
+    /** On the sticker, under the points paid for peeking. */
+    points: "за підглядання",
   },
-  /** Ready messages the guest sends to the host in Telegram. */
+  /** Messages to the host. The cards say everything, so there are hardly any words. */
   telegram: {
-    // Doesn't name the gift: the guest reads this before the lid opens.
-    peek: (box: string, peeks: number) =>
-      [
-        `👀 Тримай ${PRICE} бала! Зазираю всередину.`,
-        `Це ${box.toLowerCase()} подарунок.`,
-        `Разом балів: ${formatPoints(peeks)}`,
-      ].join("\n"),
-    chosen: (box: string, gift: string, peeks: number) =>
-      [
-        "🎁 Мій подарунок вибрано!",
-        `Це ${gift} (${box.toLowerCase()} подарунок)`,
-        peeks > 0 ? `Бали за підглядання: ${formatPoints(peeks)}` : "Без підглядання",
-      ].join("\n"),
+    peek: "👀",
+    // Only where the picture has to be attached by hand
+    chosen: (gift: string) => `🎁 ${gift}`,
   },
 };

@@ -10,21 +10,20 @@ export const dynamicParams = false;
 export const generateStaticParams = () => GIFTS.map((_, index) => ({ peeks: String(index + 1) }));
 
 /** The link in the guest's message leads here; Telegram shows its picture right in the chat. */
-export async function generateMetadata({ params }: PageProps<"/points/[peeks]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/ticket/[peeks]">): Promise<Metadata> {
   const { peeks } = await params;
-  const title = `${content.points.amount} ${content.points.to}`;
-  const description = content.points.total(Number(peeks));
-  const image = `${process.env.SITE_URL ?? ""}${process.env.NEXT_PUBLIC_BASE_PATH}/points-card/${peeks}.png`;
+  // Doesn't repeat the picture: Telegram shows both.
+  const title = content.points.link;
+  const image = `${process.env.SITE_URL ?? ""}${process.env.NEXT_PUBLIC_BASE_PATH}/ticket-card/${peeks}.png`;
   return {
     title,
-    description,
     robots: { index: false },
-    openGraph: { title, description, type: "website", locale: "uk_UA", images: [{ url: image, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    openGraph: { title, type: "website", locale: "uk_UA", images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, images: [image] },
   };
 }
 
-export default async function PointsPage({ params }: PageProps<"/points/[peeks]">) {
+export default async function PointsPage({ params }: PageProps<"/ticket/[peeks]">) {
   const { peeks } = await params;
   return (
     <>

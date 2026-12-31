@@ -4,12 +4,11 @@ import { motion, useAnimate } from "motion/react";
 import { useEffect, useState, type MouseEvent } from "react";
 import { Button } from "@/components/Button";
 import { PlaneIcon } from "@/components/Button/PlaneIcon";
-import { ShareButton } from "@/components/Button/ShareButton";
 import { PresentBox } from "@/components/PresentBox";
 import { GiftReveal } from "@/components/PresentBox/GiftReveal";
-import { presentDesign } from "@/components/PresentBox/designs";
 import { content } from "@/config/content";
 import { GIFTS } from "@/config/gifts";
+import { formatPoints } from "@/config/site";
 import { celebrate, fireworks, popAt } from "@/lib/confetti";
 import { buzz } from "@/lib/haptics";
 import { playSound } from "@/lib/sound";
@@ -17,6 +16,7 @@ import { markOpened, type Quest } from "@/lib/questStore";
 import { makeGiftCard } from "@/lib/giftCard";
 import { shareGiftCard } from "@/lib/share";
 import styles from "./Finale.module.css";
+import { SnowGlobe } from "./SnowGlobe";
 
 /** Knocks it takes to open the present. */
 const KNOCKS = 3;
@@ -30,23 +30,23 @@ export function FinaleScreen({ quest, chosen }: { quest: Quest; chosen: number }
   const [card, setCard] = useState<File | null>(null);
   const [saved, setSaved] = useState(false);
   const gift = GIFTS[quest.contents[chosen]];
+  const peeks = quest.peeked.length;
   const others = quest.caught.filter((present) => present !== chosen);
 
   // Drawn in advance: browsers open the share sheet only right after a tap.
   useEffect(() => {
     let current = true;
-    makeGiftCard(gift).then(
+    makeGiftCard(gift, peeks > 0 ? `+${formatPoints(peeks)}` : null).then(
       (file) => current && setCard(file),
       (error) => console.error("The gift card wasn't drawn", error),
     );
     return () => {
       current = false;
     };
-  }, [gift]);
+  }, [gift, peeks]);
 
   const sendCard = async () => {
-    const text = content.telegram.chosen(presentDesign(chosen).name, gift.title, quest.peeked.length);
-    setSaved((await shareGiftCard(card, text)) === "saved");
+    setSaved((await shareGiftCard(card, content.telegram.chosen(gift.title))) === "saved");
   };
 
   useEffect(() => {
@@ -155,7 +155,7 @@ export function FinaleScreen({ quest, chosen }: { quest: Quest; chosen: number }
             {content.finale.saved}
           </p>
         )}
-        <ShareButton label={content.finale.share} />
+        <SnowGlobe />
       </motion.div>
     </main>
   );

@@ -9,7 +9,8 @@ import { LANES, laneAt, type Lane } from "./lanes";
 import { ResultsDialog } from "./ResultsDialog";
 import { useCatchGame } from "./useCatchGame";
 
-const KEYS: Record<string, Lane> = { q: 0, a: 1, e: 2, d: 3 };
+/** Places on the keyboard, not letters, so that they work in the Ukrainian layout too. */
+const KEYS: Record<string, Lane> = { KeyQ: 0, KeyA: 1, KeyE: 2, KeyD: 3 };
 const ARROW_ANGLES = [-45, -135, 45, 135];
 
 type GameScreenProps = {
@@ -38,7 +39,7 @@ export function GameScreen({ total, onKeep }: GameScreenProps) {
       ArrowRight: laneAt("right", reach),
       ArrowUp: laneAt(side, "up"),
       ArrowDown: laneAt(side, "down"),
-    }[event.key] ?? KEYS[event.key.toLowerCase()];
+    }[event.key] ?? KEYS[event.code];
     if (next === undefined) return;
     event.preventDefault();
     moveTo(next);

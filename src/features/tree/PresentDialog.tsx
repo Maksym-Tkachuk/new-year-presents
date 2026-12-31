@@ -34,7 +34,7 @@ export function PresentDialog({ present, gift, peeked, peeks, canSwap, onChoose,
   const { dialog } = content;
 
   const send = () => {
-    messageHost(content.telegram.peek(presentDesign(present).name, peeks + 1), `/points/${peeks + 1}/`);
+    messageHost(content.telegram.peek, `/ticket/${peeks + 1}/`);
     setSent(true);
   };
 
@@ -47,7 +47,7 @@ export function PresentDialog({ present, gift, peeked, peeks, canSwap, onChoose,
 
   const text = {
     offer: { title: dialog.offerTitle(presentDesign(present).name), note: dialog.offerNote },
-    toll: { title: dialog.tollTitle, note: dialog.tollNote },
+    toll: { title: dialog.tollTitle, note: null },
     inside: { title: dialog.offerTitle(presentDesign(present).name), note: null },
     confirm: { title: dialog.confirmTitle, note: canSwap ? dialog.confirmNote : null },
   }[step];
@@ -55,7 +55,9 @@ export function PresentDialog({ present, gift, peeked, peeks, canSwap, onChoose,
   return (
     <Dialog labelledBy="present-title" onDismiss={onClose}>
       <div className={styles.dialog}>
-        <GiftReveal present={present} gift={gift} open={peeked} nervous={step === "confirm"} />
+        <div className={styles.reveal} data-step={step}>
+          <GiftReveal present={present} gift={gift} open={peeked} nervous={step === "confirm"} />
+        </div>
 
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -66,7 +68,11 @@ export function PresentDialog({ present, gift, peeked, peeks, canSwap, onChoose,
             exit={{ opacity: 0, x: -36 }}
             transition={{ duration: 0.18 }}
           >
-            <h2 id="present-title" className={styles.dialogTitle}>
+            {/* The ticket and the gift card speak for themselves; the title stays for screen readers */}
+            <h2
+              id="present-title"
+              className={step === "toll" || step === "inside" ? "sr-only" : styles.dialogTitle}
+            >
               {text.title}
             </h2>
             {text.note && <p className={styles.dialogNote}>{text.note}</p>}

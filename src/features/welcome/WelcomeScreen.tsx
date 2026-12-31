@@ -7,6 +7,7 @@ import { content } from "@/config/content";
 import { GUEST } from "@/config/site";
 import { celebrate, fireworks, popAt } from "@/lib/confetti";
 import { playSound } from "@/lib/sound";
+import { Countdown } from "./Countdown";
 import { StartButton } from "./StartButton";
 import styles from "./Welcome.module.css";
 import { WolfHero } from "./WolfHero";
@@ -88,6 +89,7 @@ export function WelcomeScreen({ onStart }: { onStart: (name: string) => void }) 
         transition={{ delay: 0.55, type: "spring", stiffness: 140, damping: 18 }}
       >
         <h1 className={styles.title}>{welcome.title}</h1>
+        <Countdown />
         <div className={styles.form}>
           <StartButton label={welcome.start} onClick={() => onStart(GUEST.name)} />
         </div>

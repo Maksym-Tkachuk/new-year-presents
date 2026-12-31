@@ -311,3 +311,22 @@
     @apply mt-0;
   }
 }
+
+.reveal {
+  @apply w-full;
+}
+
+/* A phone on its side has room for the ticket only */
+@media (orientation: landscape) and (max-height: 520px) {
+  .dialog {
+    @apply pt-0;
+  }
+
+  .reveal[data-step="toll"] {
+    @apply hidden;
+  }
+
+  .actions {
+    @apply mt-2;
+  }
+}
