@@ -7,7 +7,7 @@ export const HOST = {
    * Telegram username without @. Messages then open straight in this chat.
    * While it is empty, Telegram asks the guest which chat to use.
    */
-  telegram: "",
+  telegram: "MksymTkachuk",
 };
 
 /** Who the site is for. `vocative` is the form used to address her: «Валюшо!»; `genitive` follows «від». */
