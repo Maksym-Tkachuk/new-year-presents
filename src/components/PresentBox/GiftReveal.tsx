@@ -74,7 +74,7 @@ export function GiftReveal({ present, gift, open, nervous = false }: GiftRevealP
             {note && <span className={styles.note}>{note}</span>}
             {image && (
               <span className={styles.picture}>
-                <Image src={image} alt="" fill sizes="18rem" loading="eager" className="object-contain" />
+                <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH}${image}`} alt="" fill sizes="18rem" loading="eager" className="object-contain" />
               </span>
             )}
           </motion.div>

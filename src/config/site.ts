@@ -1,10 +1,17 @@
 export const YEAR = 2027;
 
-/** Who gives the presents and receives the points, in the grammatical cases the texts need. */
-export const HOST = { name: "Максим", genitive: "Максима", dative: "Максиму" };
+/** Who gives the presents and receives the points, in the grammatical case the texts need. */
+export const HOST = {
+  dative: "Максиму",
+  /**
+   * Telegram username without @. Messages then open straight in this chat.
+   * While it is empty, Telegram asks the guest which chat to use.
+   */
+  telegram: "",
+};
 
-/** Who the site is for. `vocative` is the form used to address her: «Валюшо!». */
-export const GUEST = { name: "Валюша", vocative: "Валюшо" };
+/** Who the site is for. `vocative` is the form used to address her: «Валюшо!»; `genitive` follows «від». */
+export const GUEST = { name: "Валюша", vocative: "Валюшо", genitive: "Валюші" };
 
 /** Price of looking inside one present. */
 export const POINTS_PER_PEEK = 0.2;

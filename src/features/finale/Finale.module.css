@@ -21,14 +21,9 @@
   font-size: var(--font-size-heading);
 }
 
-.report {
-  @apply min-h-[1.4em] leading-snug text-balance text-ink/75;
-  font-size: var(--font-size-lead);
-}
-
-.failed {
-  @apply flex w-full flex-col gap-4 leading-snug font-semibold text-berry-deep;
-  font-size: var(--font-size-lead);
+.saved {
+  @apply leading-snug text-balance text-ink/75;
+  font-size: var(--font-size-note);
 }
 
 .runners {

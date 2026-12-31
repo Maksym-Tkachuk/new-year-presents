@@ -53,11 +53,10 @@ export const content = {
     take: "Забрати цей подарунок",
     check: "Спершу глянути, що всередині",
     tollTitle: `Зазирнути коштує ${PRICE}`,
-    tollNote: `Надішли ${HOST.dative} ${PRICE} бала в Telegram, і кришка відкриється.`,
+    tollNote: `Надішли ${HOST.dative} ${PRICE} бала в Telegram і повертайся сюди відкривати.`,
     send: `Надіслати ${HOST.dative} ${PRICE}`,
-    sending: "Надсилаємо…",
-    sendFailed: `Бали не дійшли до ${HOST.genitive}. Перевір інтернет і надішли ще раз.`,
-    testMode: "Тестовий режим: Telegram ще не підключено, тож нічого не надіслано.",
+    sent: "Готово, відкривай!",
+    sendAgain: "Надіслати ще раз",
     copied: "Посилання скопійовано",
     inside: "Всередині",
     putBack: "Покласти назад",
@@ -68,8 +67,8 @@ export const content = {
   },
   finale: {
     title: `Подарунок твій, ${GUEST.vocative}!`,
-    failed: `${HOST.name} ще не знає: повідомлення не дійшло.`,
-    retry: "Повідомити ще раз",
+    sendCard: `Надіслати ${HOST.dative}`,
+    saved: "Листівку збережено на пристрій. Додай її до повідомлення в Telegram.",
     share: "Поділитися з друзями",
   },
   sound: {
@@ -80,19 +79,31 @@ export const content = {
     title: `З Новим ${YEAR} роком!`,
     text: "Санта скидає подарунки. Спіймай і собі:",
   },
-  /** What arrives in the host's Telegram. */
+  /** The golden ticket that pays for a look, on the site and in Telegram. */
+  points: {
+    top: "Квиток на підглядання",
+    amount: PRICE,
+    to: `бала ${HOST.dative} від ${GUEST.genitive}`,
+    total: (peeks: number) => `Разом: ${formatPoints(peeks)} бала`,
+  },
+  /** The picture of the chosen gift that the guest sends. */
+  card: {
+    top: `Мій подарунок на ${YEAR}`,
+    bottom: `${GUEST.name} вибрала собі під ялинкою`,
+  },
+  /** Ready messages the guest sends to the host in Telegram. */
   telegram: {
-    peek: (guest: string, box: string, gift: string, peeks: number) =>
+    // Doesn't name the gift: the guest reads this before the lid opens.
+    peek: (box: string, peeks: number) =>
       [
-        `👀 ${PRICE} бала від: ${guest}`,
-        `${box} подарунок, всередині: ${gift}`,
-        `Разом від цього гостя: ${formatPoints(peeks)}`,
+        `👀 Тримай ${PRICE} бала! Зазираю всередину.`,
+        `Це ${box.toLowerCase()} подарунок.`,
+        `Разом балів: ${formatPoints(peeks)}`,
       ].join("\n"),
-    chosen: (guest: string, box: string, gift: string, peeks: number) =>
+    chosen: (box: string, gift: string, peeks: number) =>
       [
-        "🎁 Подарунок вибрано",
-        `Хто: ${guest}`,
-        `Що: ${gift} (${box.toLowerCase()} подарунок)`,
+        "🎁 Мій подарунок вибрано!",
+        `Це ${gift} (${box.toLowerCase()} подарунок)`,
         peeks > 0 ? `Бали за підглядання: ${formatPoints(peeks)}` : "Без підглядання",
       ].join("\n"),
   },

@@ -82,16 +82,6 @@
   @apply mt-6 flex w-full flex-col gap-4;
 }
 
-.failure {
-  @apply px-4 py-3 text-left leading-snug font-semibold text-berry-deep bg-berry/10 rounded-field;
-  font-size: var(--font-size-note);
-}
-
-.testMode {
-  @apply px-4 py-3 text-left leading-snug text-ink bg-frost/50 rounded-field;
-  font-size: var(--font-size-note);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .bulb {
     animation: none;

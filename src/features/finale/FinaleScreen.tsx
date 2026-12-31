@@ -3,36 +3,45 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
+import { PlaneIcon } from "@/components/Button/PlaneIcon";
 import { ShareButton } from "@/components/Button/ShareButton";
 import { PresentBox } from "@/components/PresentBox";
 import { GiftReveal } from "@/components/PresentBox/GiftReveal";
+import { presentDesign } from "@/components/PresentBox/designs";
 import { content } from "@/config/content";
+import { GIFTS } from "@/config/gifts";
 import { celebrate, fireworks } from "@/lib/confetti";
 import { playSound } from "@/lib/sound";
-import { reportChoice, type Quest } from "@/lib/questStore";
+import type { Quest } from "@/lib/questStore";
+import { makeGiftCard } from "@/lib/giftCard";
+import { shareGiftCard } from "@/lib/share";
 import styles from "./Finale.module.css";
 
 const OPENS_AFTER_MS = 1500;
 
-/** Shown only if several attempts to tell the host have failed. */
-function ReportFailed() {
-  return (
-    <div className={styles.failed}>
-      <p role="alert">{content.finale.failed}</p>
-      <Button onClick={() => void reportChoice()}>{content.finale.retry}</Button>
-    </div>
-  );
-}
-
 export function FinaleScreen({ quest, chosen }: { quest: Quest; chosen: number }) {
   const [open, setOpen] = useState(false);
+  const [card, setCard] = useState<File | null>(null);
+  const [saved, setSaved] = useState(false);
+  const gift = GIFTS[quest.contents[chosen]];
   const others = quest.caught.filter((present) => present !== chosen);
 
-  // A choice that never reached the host (for example the page was closed too early) is sent again.
+  // Drawn in advance: browsers open the share sheet only right after a tap.
   useEffect(() => {
-    if (quest.report === "failed") void reportChoice();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the screen opens
-  }, []);
+    let current = true;
+    makeGiftCard(gift).then(
+      (file) => current && setCard(file),
+      (error) => console.error("The gift card wasn't drawn", error),
+    );
+    return () => {
+      current = false;
+    };
+  }, [gift]);
+
+  const sendCard = async () => {
+    const text = content.telegram.chosen(presentDesign(chosen).name, gift.title, quest.peeked.length);
+    setSaved((await shareGiftCard(card, text)) === "saved");
+  };
 
   useEffect(() => {
     const timers = [
@@ -86,7 +95,15 @@ export function FinaleScreen({ quest, chosen }: { quest: Quest; chosen: number }
         inert={!open}
       >
         <h1 className={styles.title}>{content.finale.title}</h1>
-        {quest.report === "failed" && <ReportFailed />}
+        <Button onClick={sendCard}>
+          <PlaneIcon />
+          {content.finale.sendCard}
+        </Button>
+        {saved && (
+          <p className={styles.saved} role="status">
+            {content.finale.saved}
+          </p>
+        )}
         <ShareButton label={content.finale.share} />
       </motion.div>
     </main>

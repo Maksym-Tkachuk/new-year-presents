@@ -194,6 +194,7 @@ export function TreeScreen({ quest, onChoose }: TreeScreenProps) {
             present={selected}
             gift={quest.contents[selected]}
             peeked={peeked.includes(selected)}
+            peeks={peeked.length}
             canSwap={caught.length > 1}
             onChoose={() => onChoose(selected)}
             onClose={() => setSelected(null)}

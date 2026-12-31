@@ -21,23 +21,20 @@ Put the file into `public/gifts/`, then name it on the gift's line in `src/confi
 { title: "Навушники", image: "/gifts/navushnyky.jpg" },
 ```
 
-Any shape or size works, it is resized for phones automatically.
+Any shape works. Pictures are served as they are, so keep them small: about 1200 px and under 300 KB.
 
-## Connect Telegram
+## Telegram
 
-1. In Telegram, open **@BotFather**, send `/newbot`, and copy the token.
-2. Open your new bot and press **Start**, otherwise it can't write to you.
-3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number in `"chat":{"id":…}`.
-4. Copy `.env.example` to `.env.local` and fill in `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-5. Restart the server.
+There is no bot. Put your Telegram username into `HOST.telegram` in `src/config/site.ts`: paying for a look then opens
+your chat with a ready message. While it is empty, Telegram asks the guest which chat to use.
 
-Until then `npm run dev` runs in test mode: presents open and messages are printed in the terminal.
-A production build without the two values refuses to open presents and shows an error.
+The chosen gift is sent as a picture card (`src/lib/giftCard.ts`) through the phone's share sheet, where the guest picks Telegram and the chat.
+The site can't tell whether the message was really sent.
 
 ## Publish
 
-It needs a host that runs Next.js (the bot token stays on the server), for example Vercel.
-Set the two Telegram values there, plus `SITE_URL` with the site's address for link previews.
+Every push to `main` publishes the site to GitHub Pages (`.github/workflows/pages.yml`).
+`npm run build` makes the same plain files in `out`, which any static host can serve.
 
 ## Links
 
