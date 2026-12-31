@@ -19,6 +19,6 @@ export const GIFTS: Gift[] = [
   { title: "Костюм", image: "/gifts/knit-set.webp" },
   { title: "Обіймашки", image: "/gifts/hug.webp" },
   { title: "Пояс-грілка", image: "/gifts/heating-belt.webp" },
-  { title: "Фотосесія" },
-  { title: "Пальто" },
+  { title: "Фотосесія", image: "/gifts/photoshoot.webp" },
+  { title: "Пальто", image: "/gifts/coat.webp" },
 ];
