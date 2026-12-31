@@ -31,7 +31,7 @@ const FALL_MS = 300;
 /** The game gets faster from the first present to the last. */
 const paceAt = (index: number, total: number) => {
   const ramp = total > 1 ? index / (total - 1) : 0;
-  return { duration: 3300 - 1250 * ramp, gap: 1750 - 800 * ramp };
+  return { duration: 2800 - 1050 * ramp, gap: 1500 - 680 * ramp };
 };
 
 const randomLane = (previous: Lane[]): Lane => {

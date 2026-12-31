@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 /**
  * All sound is synthesised in the browser, so there are no audio files to load.
  * Music: the opening of «Щедрик» (M. Leontovych, public domain) played on bells.
- * Browsers only allow sound after the first tap, so nothing plays before `unlockSound()`.
+ * Most browsers only allow sound after the first tap; `unlockSound()` starts it as soon as it is allowed.
  */
 
 export type Sfx =
@@ -78,7 +78,7 @@ export function toggleMuted() {
   listeners.forEach((listener) => listener());
 }
 
-/** Call from a tap or key press. Safe to call many times. */
+/** Call when the page opens and again on every tap or key press. Safe to call many times. */
 export function unlockSound() {
   if (!ctx) {
     ctx = new AudioContext();

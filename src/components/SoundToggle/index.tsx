@@ -5,12 +5,13 @@ import { content } from "@/config/content";
 import { playSound, toggleMuted, unlockSound, useMuted } from "@/lib/sound";
 import styles from "./SoundToggle.module.css";
 
-/** Corner button that turns music and sounds off. Also wakes the sound up on the first tap. */
+/** Corner button that turns music and sounds off. Also starts the music: at once if allowed, or on the first tap. */
 export function SoundToggle() {
   const muted = useMuted();
 
   useEffect(() => {
     const wake = () => unlockSound();
+    wake();
     const click = (event: MouseEvent) => {
       const button = (event.target as Element).closest?.("button");
       if (button && !button.hasAttribute("data-silent")) playSound("tap");
