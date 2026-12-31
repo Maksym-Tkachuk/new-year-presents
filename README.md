@@ -28,8 +28,8 @@ Any shape works. Pictures are served as they are, so keep them small: about 1200
 There is no bot. Put your Telegram username into `HOST.telegram` in `src/config/site.ts`: paying for a look then opens
 your chat with a ready message. While it is empty, Telegram asks the guest which chat to use.
 
-The chosen gift is sent as a picture card (`src/lib/giftCard.ts`) through the phone's share sheet, where the guest picks Telegram and the chat.
-The site can't tell whether the message was really sent.
+The chosen gift is sent as a picture card, drawn during the build (`src/lib/giftCard.ts`). Phones share the picture itself;
+other browsers open your chat with a link that Telegram shows as the same card.
 
 ## Publish
 

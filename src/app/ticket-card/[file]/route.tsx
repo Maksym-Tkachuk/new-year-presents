@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { TICKET, ticketImage } from "@/components/PointsCard/art";
 import { content } from "@/config/content";
 import { GIFTS } from "@/config/gifts";
+import { loadGoogleFont } from "@/lib/googleFont";
 import { scatter } from "@/lib/scatter";
 
 export const dynamic = "force-static";
@@ -9,14 +10,6 @@ export const dynamicParams = false;
 
 /** The names end in .png because static hosts tell the file type by its extension. */
 export const generateStaticParams = () => GIFTS.map((_, index) => ({ file: `${index + 1}.png` }));
-
-/** Only the letters the picture needs, as TTF: the picture generator can't read WOFF2. */
-async function loadFont(family: string, text: string) {
-  const css = await fetch(`https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`);
-  const url = (await css.text()).match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-  if (!url) throw new Error(`Google Fonts didn't return ${family}`);
-  return (await fetch(url)).arrayBuffer();
-}
 
 const LIGHTS = ["#ffd75a", "#ff5a6e", "#6fd3f2", "#ffa24a", "#7be0b0"];
 
@@ -52,8 +45,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/ticket-c
   const looks = Number.parseInt((await params).file, 10);
   const total = points.total(looks);
   const [display, body] = await Promise.all([
-    loadFont("Dela+Gothic+One", points.amount),
-    loadFont("Golos+Text:wght@600", points.top + points.to + total),
+    loadGoogleFont("Dela+Gothic+One", points.amount),
+    loadGoogleFont("Golos+Text:wght@600", points.top + points.to + total),
   ]);
   const scale = 1.1;
   const [width, height] = [TICKET.width * scale, TICKET.height * scale];

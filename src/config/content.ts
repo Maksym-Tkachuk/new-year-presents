@@ -92,7 +92,6 @@ export const content = {
       "Бажання, загадане сьогодні, вже збирається в дорогу",
     ],
     sendCard: `Надіслати ${HOST.dative}`,
-    saved: "Листівку збережено на пристрій. Додай її до повідомлення в Telegram.",
   },
   sound: {
     turnOn: "Увімкнути звук",
@@ -117,7 +116,6 @@ export const content = {
   /** Messages to the host. The cards say everything, so there are hardly any words. */
   telegram: {
     peek: "👀",
-    // Only where the picture has to be attached by hand
-    chosen: (gift: string) => `🎁 ${gift}`,
+    chosen: "🎁",
   },
 };

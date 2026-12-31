@@ -1,8 +1,12 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { createCanvas, GlobalFonts, loadImage, type CanvasGradient, type Image, type SKRSContext2D } from "@napi-rs/canvas";
 import { content } from "@/config/content";
-import type { Gift } from "@/config/gifts";
+import { GIFTS, type Gift } from "@/config/gifts";
+import { loadGoogleFont } from "./googleFont";
 import { scatter } from "./scatter";
 
-type Ctx = CanvasRenderingContext2D;
+type Ctx = SKRSContext2D;
 
 const WIDTH = 1080;
 const HEIGHT = 1350;
@@ -11,18 +15,6 @@ const PHOTO = 700;
 const PHOTO_Y = 702;
 const BANNER_Y = 1096;
 const LIGHTS = ["#ffd75a", "#ff5a6e", "#6fd3f2", "#ffa24a", "#7be0b0"];
-
-const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const color = (name: string) => cssVar(`--color-${name}`);
-
-function loadImage(src: string) {
-  return new Promise<HTMLImageElement>((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Can't load ${src}`));
-    image.src = src;
-  });
-}
 
 function linear(ctx: Ctx, box: [number, number, number, number], stops: [number, string][]) {
   const gradient = ctx.createLinearGradient(...box);
@@ -141,8 +133,8 @@ function drawVillage(ctx: Ctx) {
   ctx.fill();
   drawFir(ctx, 50, 1200, 130);
   drawFir(ctx, 235, 1200, 95);
-  drawHouse(ctx, 140, 1210, color("berry"));
-  drawHouse(ctx, 935, 1205, color("plum"));
+  drawHouse(ctx, 140, 1210, "#d42a45");
+  drawHouse(ctx, 935, 1205, "#7d4296");
   drawFir(ctx, 1030, 1205, 140);
   drawFir(ctx, 845, 1205, 90);
   ctx.fillStyle = linear(ctx, [0, 1190, 0, HEIGHT], [[0, "#ffffff"], [1, "#d5e2fa"]]);
@@ -201,7 +193,7 @@ function drawGarland(ctx: Ctx) {
   }
 }
 
-function drawPhoto(ctx: Ctx, photo: HTMLImageElement | null) {
+function drawPhoto(ctx: Ctx, photo: Image | null) {
   const half = PHOTO / 2;
   const frame = (margin: number, radius: number) => {
     ctx.beginPath();
@@ -236,15 +228,14 @@ function drawPhoto(ctx: Ctx, photo: HTMLImageElement | null) {
   ctx.beginPath();
   ctx.roundRect(-half, -half, PHOTO, PHOTO, 24);
   ctx.clip();
-  ctx.fillStyle = color("snow");
+  ctx.fillStyle = "#f5f9ff";
   ctx.fillRect(-half, -half, PHOTO, PHOTO);
   if (photo) {
     const scale = Math.max(PHOTO / photo.width, PHOTO / photo.height);
     const [width, height] = [photo.width * scale, photo.height * scale];
     ctx.drawImage(photo, -width / 2, -height / 2, width, height);
   } else {
-    ctx.font = "340px sans-serif";
-    ctx.fillText("🎁", 0, 20);
+    sparkle(ctx, 0, 0, 260, "#ffc93c");
   }
   // Gloss
   ctx.fillStyle = linear(ctx, [-half, -half, half * 0.4, half * 0.4], [[0, "rgb(255 255 255 / 0.28)"], [0.35, "rgb(255 255 255 / 0.04)"], [0.36, "rgb(255 255 255 / 0)"]]);
@@ -353,22 +344,34 @@ function drawBanner(ctx: Ctx, title: string, display: string) {
   ctx.fillText(title, MIDDLE, BANNER_Y);
 }
 
-/** Draws a festive picture of the chosen gift, ready to be sent. `points` were paid for peeking, if any. */
-export async function makeGiftCard({ title, image }: Gift, points: string | null): Promise<File> {
-  const display = cssVar("--font-dela") || "sans-serif";
-  const body = cssVar("--font-golos") || "sans-serif";
+const DISPLAY = "CardDisplay";
+const BODY = "CardBody";
+
+/** Fetched once for all the cards. */
+let fonts: Promise<void> | undefined;
+function loadFonts() {
+  fonts ??= (async () => {
+    const { card } = content;
+    const [display, body] = await Promise.all([
+      loadGoogleFont("Dela+Gothic+One", `${card.top}${GIFTS.map(({ title }) => title).join("")}+,0123456789`),
+      loadGoogleFont("Golos+Text", card.bottom + card.points),
+    ]);
+    GlobalFonts.register(Buffer.from(display), DISPLAY);
+    GlobalFonts.register(Buffer.from(body), BODY);
+  })();
+  return fonts;
+}
+
+/** Draws a festive picture of the chosen gift while the site is built. `points` were paid for peeking, if any. */
+export async function makeGiftCard({ title, image }: Gift, points: string | null): Promise<Buffer> {
   const { card } = content;
   const [photo] = await Promise.all([
-    image ? loadImage(`${process.env.NEXT_PUBLIC_BASE_PATH}${image}`) : null,
-    document.fonts.load(`60px ${display}`, card.top + title + points),
-    document.fonts.load(`40px ${body}`, card.bottom + card.points),
+    image ? readFile(join(process.cwd(), "public", image)).then((file) => loadImage(file)) : null,
+    loadFonts(),
   ]);
 
-  const canvas = document.createElement("canvas");
-  canvas.width = WIDTH;
-  canvas.height = HEIGHT;
+  const canvas = createCanvas(WIDTH, HEIGHT);
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("No canvas");
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
@@ -391,20 +394,20 @@ export async function makeGiftCard({ title, image }: Gift, points: string | null
   if (points) {
     ctx.translate(PHOTO / 2 + 6, -PHOTO / 2 + 24);
     ctx.rotate(0.2);
-    drawSticker(ctx, points, card.points, display, body);
+    drawSticker(ctx, points, card.points, DISPLAY, BODY);
   }
   ctx.restore();
 
   drawGarland(ctx);
-  fitFont(ctx, card.top, display, 66, 780);
+  fitFont(ctx, card.top, DISPLAY, 66, 780);
   ctx.fillStyle = "rgb(3 6 24 / 0.75)";
   ctx.fillText(card.top, MIDDLE, 207);
   ctx.fillStyle = linear(ctx, [0, 168, 0, 236], [[0, "#fffbe0"], [0.5, "#ffc93c"], [1, "#e08a12"]]);
   ctx.fillText(card.top, MIDDLE, 202);
 
-  drawBanner(ctx, title, display);
-  ctx.fillStyle = color("berry-deep");
-  fitFont(ctx, card.bottom, body, 44, 860);
+  drawBanner(ctx, title, DISPLAY);
+  ctx.fillStyle = "#9c1830";
+  fitFont(ctx, card.bottom, BODY, 44, 860);
   ctx.fillText(card.bottom, MIDDLE, 1284);
 
   for (const [x, y, size] of [[70, 560, 30], [1012, 640, 38], [54, 860, 22], [1026, 930, 24], [70, 270, 26], [1010, 262, 22]]) {
@@ -412,7 +415,5 @@ export async function makeGiftCard({ title, image }: Gift, points: string | null
     sparkle(ctx, x, y, size);
   }
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
-  if (!blob) throw new Error("Can't make a picture");
-  return new File([blob], "new-year-present.jpg", { type: "image/jpeg" });
+  return canvas.encode("jpeg", 84);
 }

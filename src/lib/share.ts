@@ -1,3 +1,4 @@
+import { content } from "@/config/content";
 import { HOST } from "@/config/site";
 
 /** Full address of a page of this site, including the folder it is published in. */
@@ -15,26 +16,27 @@ export function messageHost(text: string, path = "/") {
   window.open(link, "_blank", "noopener");
 }
 
+/** Loads a card made while the site was built, ready to be shared as a file. */
+export async function loadGiftCard(id: string) {
+  const response = await fetch(siteUrl(`/gift-card/${id}.jpg`));
+  if (!response.ok) throw new Error(`No gift card ${id} (${response.status})`);
+  return new File([await response.blob()], "new-year-present.jpg", { type: "image/jpeg" });
+}
+
 /**
- * Shares the gift card, without any text, through the phone's share sheet. Where pictures can't be shared,
- * saves the card and opens the chat with `text`, so the card can be attached by hand.
+ * Sends the gift card. Phones share the picture itself. Computers and browsers that can't share pictures
+ * open the host's chat with a link that Telegram shows as the same card.
  */
-export async function shareGiftCard(card: File | null, text: string): Promise<"shared" | "saved" | "dismissed"> {
-  if (card && navigator.canShare?.({ files: [card] })) {
+export async function shareGiftCard(id: string, card: File | null) {
+  const onPhone = window.matchMedia("(pointer: coarse)").matches;
+  if (card && onPhone && navigator.canShare?.({ files: [card] })) {
     try {
       await navigator.share({ files: [card] });
-      return "shared";
-    } catch {
-      return "dismissed";
+      return;
+    } catch (error) {
+      // Closed by the visitor. Anything else means that sharing doesn't work here.
+      if (error instanceof DOMException && error.name === "AbortError") return;
     }
   }
-  if (card) {
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(card);
-    link.download = card.name;
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
-  }
-  messageHost(text);
-  return card ? "saved" : "shared";
+  messageHost(content.telegram.chosen, `/card/${id}/`);
 }
