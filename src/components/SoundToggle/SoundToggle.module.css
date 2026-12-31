@@ -1,0 +1,11 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.toggle {
+  @apply fixed z-40 grid size-12 place-items-center text-snow rounded-pill;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  right: calc(0.75rem + env(safe-area-inset-right));
+  background: rgb(255 255 255 / 0.14);
+  border: 1.5px solid rgb(255 255 255 / 0.3);
+  backdrop-filter: blur(10px);
+}

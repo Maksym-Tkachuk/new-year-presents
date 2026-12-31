@@ -1,0 +1,51 @@
+@theme static {
+  /* Winter night */
+  --color-night-deep: #070b24;
+  --color-night: #101f4d;
+  --color-dusk: #2a4a86;
+  --color-frost: #c9dcf6;
+  --color-snow: #f5f9ff;
+  --color-ink: #0b1433;
+
+  /* Light and glow */
+  --color-aurora: #3de0b5;
+  --color-violet: #7a6cff;
+  --color-mandarin-light: #ffb85c;
+  --color-gold-light: #ffe28a;
+  --color-berry-light: #ff5a6e;
+
+  /* Wrapping paper */
+  --color-mandarin: #ff8a1e;
+  --color-mandarin-deep: #c9590a;
+  --color-berry: #d42a45;
+  --color-berry-deep: #9c1830;
+  --color-gold: #ffc93c;
+  --color-fir: #1f7a54;
+  --color-fir-deep: #125039;
+  --color-sky: #4fb3cf;
+  --color-plum: #7d4296;
+  --color-lagoon: #128a8a;
+
+  /* Handheld game screen */
+  --color-lcd: #c6d1ba;
+  --color-lcd-mid: #7d8b7c;
+  --color-lcd-ink: #1c2a28;
+
+  --font-size-year: clamp(4rem, min(26.5vw, 23svh), 13rem);
+  --font-size-title: clamp(1.5rem, min(8vw, 7svh), 3.25rem);
+  --font-size-heading: clamp(1.375rem, 6vw, 1.875rem);
+  --font-size-lead: 1.0625rem;
+  --font-size-note: 0.9375rem;
+
+  --radius-pill: 999px;
+  --radius-field: 1rem;
+  --radius-sheet: 1.75rem;
+  --radius-device: 2.25rem;
+
+  --shadow-sheet: 0 -16px 60px rgb(3 6 24 / 0.6);
+}
+
+@theme inline {
+  --font-display: var(--font-dela), system-ui, sans-serif;
+  --font-body: var(--font-golos), system-ui, sans-serif;
+}

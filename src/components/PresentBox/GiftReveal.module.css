@@ -1,0 +1,75 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.reveal {
+  @apply relative flex w-full flex-col items-center;
+}
+
+.entrance {
+  @apply relative z-10;
+}
+
+.box {
+  @apply w-40;
+}
+
+.reveal[data-open="true"] .box {
+  @apply w-32;
+}
+
+/* Leave the height to the picture */
+.reveal[data-open="true"][data-picture="true"] .box {
+  @apply w-24;
+}
+
+.card {
+  @apply relative z-20 mb-1 flex w-full max-w-72 flex-col items-center px-5 py-4 text-center text-ink rounded-field;
+  background: linear-gradient(160deg, var(--color-gold-light), var(--color-gold) 55%, #ffb020);
+  box-shadow:
+    0 20px 40px -14px rgb(255 160 20 / 0.7),
+    inset 0 2px 0 rgb(255 255 255 / 0.65);
+}
+
+/* The string that pulled the card out */
+.card::after {
+  @apply absolute top-full left-1/2 h-14 w-[3px] -translate-x-1/2 bg-gold;
+  content: "";
+}
+
+.label {
+  font-size: var(--font-size-note);
+}
+
+.gift {
+  @apply mt-1 font-display leading-tight font-normal text-balance;
+  font-size: var(--font-size-heading);
+}
+
+.note {
+  @apply mt-1.5 leading-snug text-balance;
+  font-size: var(--font-size-note);
+}
+
+.picture {
+  @apply relative mt-3 block w-full overflow-hidden bg-snow rounded-[0.625rem];
+  height: min(11rem, 24svh);
+}
+
+/* Light bursting out of the open box */
+.rays {
+  @apply pointer-events-none absolute left-1/2 aspect-square w-[22rem];
+  bottom: -7rem;
+  margin-left: -11rem;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in oklab, var(--color-gold) 60%, transparent) 0deg 9deg,
+    transparent 9deg 24deg
+  );
+  mask-image: radial-gradient(closest-side, #000 12%, transparent 78%);
+}
+
+/* The burst of light at the moment the lid comes off */
+.flash {
+  @apply pointer-events-none absolute bottom-0 left-1/2 z-10 -ml-24 size-48 rounded-pill;
+  background: radial-gradient(closest-side, #fff, rgb(255 226 138 / 0.8) 40%, transparent);
+}

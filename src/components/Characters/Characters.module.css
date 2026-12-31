@@ -1,0 +1,27 @@
+/* Plain CSS on purpose: each palette recolours the same drawing. */
+
+.colour {
+  --c-fur: #8fa3ac;
+  --c-fur-dark: #627984;
+  --c-light: var(--color-snow);
+  --c-ink: var(--color-ink);
+  --c-main: var(--color-berry);
+  --c-second: var(--color-gold);
+  --c-legs: var(--color-night);
+  --c-wood: #c98a4b;
+  --c-skin: #f6c9a4;
+  --c-sack: #a8683a;
+}
+
+.lcd {
+  --c-fur: var(--color-lcd-ink);
+  --c-fur-dark: var(--color-lcd-ink);
+  --c-light: var(--color-lcd);
+  --c-ink: var(--color-lcd-ink);
+  --c-main: var(--color-lcd-mid);
+  --c-second: var(--color-lcd);
+  --c-legs: var(--color-lcd-ink);
+  --c-wood: var(--color-lcd);
+  --c-skin: var(--color-lcd);
+  --c-sack: var(--color-lcd-ink);
+}

@@ -1,0 +1,20 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.layer {
+  @apply pointer-events-none fixed inset-0 z-50 overflow-hidden;
+}
+
+.burst {
+  @apply absolute size-0;
+}
+
+.ring {
+  @apply absolute -top-5 -left-5 size-10 rounded-pill;
+  border: 2px solid rgb(255 255 255 / 0.8);
+}
+
+.star {
+  @apply absolute -top-2 -left-2 size-4;
+  filter: drop-shadow(0 0 4px rgb(255 226 138 / 0.9));
+}

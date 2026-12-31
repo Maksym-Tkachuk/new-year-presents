@@ -1,0 +1,260 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.screen {
+  @apply relative flex min-h-svh flex-col items-center overflow-hidden px-6;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+.year {
+  @apply relative z-10 flex justify-center gap-[1vw] select-none md:gap-3;
+}
+
+.ornament {
+  transform: translateY(-110%);
+}
+
+.pendulum {
+  @apply flex cursor-pointer flex-col items-center;
+  transform-origin: 50% 0;
+}
+
+.rope {
+  @apply block w-[3px] rounded-pill;
+  background: linear-gradient(180deg, transparent, var(--color-gold-light));
+}
+
+.digit {
+  @apply font-display text-transparent;
+  background: linear-gradient(180deg, #fff 18%, #b9cfff 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 5px 0 rgb(3 6 24 / 0.5)) drop-shadow(0 0 22px rgb(150 190 255 / 0.5));
+  font-size: var(--font-size-year);
+  line-height: 0.92;
+  margin-top: -0.12em;
+}
+
+.digit[data-digit="0"] {
+  background-image: linear-gradient(180deg, var(--color-gold-light) 12%, var(--color-mandarin) 55%, #e2560a 95%);
+  filter: drop-shadow(0 5px 0 rgb(3 6 24 / 0.5)) drop-shadow(0 0 26px rgb(255 138 30 / 0.6));
+}
+
+.digit[data-digit="7"] {
+  background-image: linear-gradient(180deg, #fff6c9 12%, var(--color-gold) 55%, #f59e0b 95%);
+  filter: drop-shadow(0 5px 0 rgb(3 6 24 / 0.5)) drop-shadow(0 0 26px rgb(255 201 60 / 0.6));
+}
+
+.greeting {
+  @apply relative z-10 my-auto w-full max-w-md py-4 text-center md:max-w-2xl;
+}
+
+.title {
+  @apply font-display leading-[1.12] text-balance text-snow;
+  font-size: var(--font-size-title);
+}
+
+.form {
+  @apply mx-auto mt-9 flex max-w-md flex-col gap-4;
+}
+
+.santa {
+  @apply absolute top-[23svh] left-0 w-28 overflow-visible md:w-44;
+}
+
+/* ---------- The wolf and what he says ---------- */
+
+.buddy {
+  @apply relative z-10 flex w-full flex-col items-center pt-3;
+}
+
+.bubbleSlot {
+  @apply flex min-h-[4.75rem] w-full max-w-xs items-end justify-center;
+}
+
+.bubble {
+  @apply relative mb-3 px-5 py-3 text-left leading-snug font-semibold text-ink rounded-[1.4rem];
+  font-size: var(--font-size-note);
+  background: linear-gradient(180deg, #fff, #e9f0ff);
+  box-shadow:
+    0 16px 30px -10px rgb(3 6 24 / 0.6),
+    inset 0 2px 0 #fff;
+  transform-origin: 50% 100%;
+}
+
+.bubble::after {
+  @apply absolute -bottom-2 left-1/2 -ml-2.5 size-5 rotate-45 rounded-[0.25rem];
+  content: "";
+  background: #e9f0ff;
+}
+
+.wolf {
+  height: clamp(6.5rem, 23svh, 17rem);
+  filter: drop-shadow(0 12px 12px rgb(3 6 24 / 0.3));
+}
+
+.wolfButton {
+  @apply block h-full rounded-[2rem];
+}
+
+/* ---------- Start button ---------- */
+
+.start {
+  @apply relative block h-[4.75rem] w-full rounded-[1.6rem];
+}
+
+.startGlow {
+  @apply absolute -inset-2 bg-berry-light rounded-[2rem];
+  filter: blur(18px);
+  animation: breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+.startFace {
+  @apply absolute inset-0 flex items-center justify-center gap-3 overflow-hidden px-4 pt-1.5 text-white rounded-[1.6rem];
+  background: linear-gradient(180deg, var(--color-berry-light), var(--color-berry) 55%, var(--color-berry-deep));
+  box-shadow:
+    0 8px 0 #6f0f22,
+    0 24px 36px -8px rgb(212 42 69 / 0.75),
+    inset 0 -6px 12px rgb(0 0 0 / 0.18),
+    inset 0 0 0 2px rgb(255 255 255 / 0.18);
+}
+
+.start:active .startFace {
+  box-shadow:
+    0 2px 0 #6f0f22,
+    0 10px 18px -8px rgb(212 42 69 / 0.75),
+    inset 0 -6px 12px rgb(0 0 0 / 0.18),
+    inset 0 0 0 2px rgb(255 255 255 / 0.18);
+}
+
+.startShine {
+  @apply absolute inset-y-0 left-0 w-[28%];
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  transform: translateX(-200%) skewX(-20deg);
+  animation: sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0%,
+  50% {
+    transform: translateX(-200%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(560%) skewX(-20deg);
+  }
+}
+
+.startIcon {
+  @apply grid size-11 shrink-0 place-items-center rounded-pill;
+  background: linear-gradient(180deg, #fff, var(--color-gold-light));
+  box-shadow:
+    0 3px 0 rgb(0 0 0 / 0.2),
+    inset 0 -2px 0 rgb(0 0 0 / 0.08);
+  animation: wobble 2.4s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+
+  78% {
+    transform: rotate(-14deg);
+  }
+
+  86% {
+    transform: rotate(12deg);
+  }
+
+  94% {
+    transform: rotate(-6deg);
+  }
+}
+
+.startLabel {
+  @apply relative font-display leading-none;
+  font-size: clamp(1rem, 4.7vw, 1.375rem);
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.28);
+}
+
+.startSnow {
+  @apply pointer-events-none absolute -top-2 left-0 h-7 w-full;
+  filter: drop-shadow(0 2px 0 rgb(170 195 240 / 0.9));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startGlow,
+  .startShine,
+  .startIcon {
+    animation: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .screen {
+    @apply pb-4;
+  }
+
+  .rope {
+    max-height: 7svh;
+  }
+
+  .greeting {
+    @apply mt-2;
+  }
+
+  .form {
+    @apply mt-5 max-w-md;
+  }
+
+  .wolf,
+  .santa {
+    @apply hidden;
+  }
+
+  .buddy {
+    @apply pt-3;
+  }
+
+  .bubble::after {
+    @apply hidden;
+  }
+
+  .start {
+    @apply h-16;
+  }
+}
+
+.title {
+  text-shadow:
+    0 3px 0 rgb(3 6 24 / 0.35),
+    0 0 30px rgb(140 180 255 / 0.6);
+}
+
+
+/* Short phones: give the space back to the wolf */
+@media (max-height: 620px) and (orientation: portrait) {
+  .greeting {
+    @apply py-0;
+  }
+
+  .form {
+    @apply mt-6;
+  }
+}

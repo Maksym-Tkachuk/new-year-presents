@@ -1,0 +1,50 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.screen {
+  @apply relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-8;
+}
+
+.prize {
+  @apply relative z-10 w-full max-w-sm;
+}
+
+.words {
+  @apply relative z-10 mt-4 flex w-full max-w-sm flex-col items-center gap-4 px-6 py-6 text-center text-ink rounded-sheet;
+  background: linear-gradient(180deg, #fff, #e6eeff);
+  border: 2px solid #fff;
+  box-shadow: 0 30px 60px -16px rgb(3 6 24 / 0.7);
+}
+
+.title {
+  @apply font-display leading-tight text-balance;
+  font-size: var(--font-size-heading);
+}
+
+.report {
+  @apply min-h-[1.4em] leading-snug text-balance text-ink/75;
+  font-size: var(--font-size-lead);
+}
+
+.failed {
+  @apply flex w-full flex-col gap-4 leading-snug font-semibold text-berry-deep;
+  font-size: var(--font-size-lead);
+}
+
+.runners {
+  @apply absolute inset-x-0 bottom-[14svh] h-24;
+}
+
+.runner {
+  @apply absolute bottom-0 left-1/2 -ml-10 w-20;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .screen {
+    @apply flex-row gap-6 py-3;
+  }
+
+  .words {
+    @apply mt-0;
+  }
+}

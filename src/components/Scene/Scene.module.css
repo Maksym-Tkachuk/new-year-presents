@@ -1,0 +1,135 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.scene {
+  @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
+  background: linear-gradient(
+    to bottom,
+    var(--color-night-deep) 0%,
+    var(--color-night) 30%,
+    #2a3f8f 50%,
+    #7a5fb0 62%,
+    #e08fb0 73%
+  );
+}
+
+/* Soft dark corners pull the eye to the middle */
+.scene::after {
+  @apply absolute inset-0;
+  content: "";
+  background: radial-gradient(ellipse at 50% 35%, transparent 50%, rgb(3 6 24 / 0.45) 100%);
+  mask-image: linear-gradient(#000 30%, transparent 60%);
+}
+
+.aurora {
+  @apply absolute -top-[10%] -left-[20%] h-[58%] w-[140%];
+  background:
+    radial-gradient(ellipse 40% 50% at 24% 42%, var(--color-aurora) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 55% at 72% 30%, var(--color-violet) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at 50% 64%, #2ec4ff 0%, transparent 70%);
+  filter: blur(48px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-6%) skewX(-6deg);
+  }
+
+  to {
+    transform: translateX(6%) skewX(8deg) scaleY(1.2);
+  }
+}
+
+.star {
+  @apply absolute bg-white rounded-pill;
+  top: var(--top);
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  box-shadow: 0 0 6px 1px rgb(255 255 255 / 0.6);
+  animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+}
+
+.shooting {
+  @apply absolute top-[10%] left-[78%] h-0.5 w-24 opacity-0 rounded-pill;
+  background: linear-gradient(90deg, #fff, transparent);
+  animation: shoot 9s ease-in 3s infinite;
+}
+
+@keyframes shoot {
+  0%,
+  86% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-29deg);
+  }
+
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-320px, 180px) rotate(-29deg);
+  }
+}
+
+.hills {
+  @apply absolute inset-x-0 bottom-0 h-[42svh] w-full;
+}
+
+.flake {
+  @apply absolute -top-3 bg-white rounded-pill;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--strength);
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.5);
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+/* A few big soft flakes close to the camera */
+.flake[data-near="true"] {
+  width: calc(var(--size) * 2.2);
+  height: calc(var(--size) * 2.2);
+  filter: blur(2px);
+  opacity: 0.55;
+}
+
+@keyframes fall {
+  50% {
+    transform: translate(calc(var(--drift) * -0.6), 52dvh);
+  }
+
+  to {
+    transform: translate(var(--drift), 104dvh);
+  }
+}
+
+/* Phones held sideways: keep the snow below the text */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hills {
+    @apply h-[24svh];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flake,
+  .shooting {
+    @apply hidden;
+  }
+
+  .aurora,
+  .star {
+    animation: none;
+  }
+}

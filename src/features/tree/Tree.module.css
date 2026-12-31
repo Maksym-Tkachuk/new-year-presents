@@ -1,0 +1,262 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.screen {
+  @apply relative flex flex-col items-center overflow-hidden px-3 pt-8;
+  height: max(100svh, 34rem);
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.intro {
+  @apply relative z-10 max-w-md px-3 text-center md:max-w-2xl;
+}
+
+.points {
+  @apply mt-3 inline-block px-4 py-1.5 font-semibold text-ink rounded-pill;
+  background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
+  box-shadow:
+    0 8px 20px -6px rgb(255 190 40 / 0.6),
+    inset 0 1.5px 0 rgb(255 255 255 / 0.7);
+  font-size: var(--font-size-note);
+}
+
+.stage {
+  @apply relative mt-2 flex min-h-0 w-full flex-1 flex-col items-center;
+}
+
+.treeHolder {
+  @apply flex min-h-0 w-full flex-1 justify-center;
+  transform-origin: 50% 100%;
+}
+
+.tree {
+  @apply h-full w-full max-w-2xl;
+}
+
+.pile {
+  @apply relative z-10 -mt-12 flex w-full max-w-lg shrink-0 flex-col items-center;
+}
+
+.row {
+  @apply flex w-full items-end justify-center gap-1 md:gap-3;
+}
+
+.row + .row {
+  @apply -mt-2;
+}
+
+.present {
+  @apply rounded-field;
+  width: min(23%, 7rem, 13svh);
+}
+
+.bulb {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.dialog {
+  @apply flex flex-col items-center pt-4;
+}
+
+.step {
+  @apply relative mt-3 flex w-full flex-col items-center text-center;
+}
+
+.dialogTitle {
+  @apply font-display leading-tight text-balance;
+  font-size: var(--font-size-heading);
+}
+
+.dialogNote {
+  @apply mt-2 max-w-[32ch] leading-snug text-balance text-ink/75;
+  font-size: var(--font-size-lead);
+}
+
+.actions {
+  @apply mt-6 flex w-full flex-col gap-4;
+}
+
+.failure {
+  @apply px-4 py-3 text-left leading-snug font-semibold text-berry-deep bg-berry/10 rounded-field;
+  font-size: var(--font-size-note);
+}
+
+.testMode {
+  @apply px-4 py-3 text-left leading-snug text-ink bg-frost/50 rounded-field;
+  font-size: var(--font-size-note);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .screen {
+    @apply h-svh flex-row gap-4 py-3;
+  }
+
+  .intro {
+    @apply max-w-[40%];
+  }
+
+  .stage {
+    @apply mt-0 h-full;
+  }
+
+  .pile {
+    @apply -mt-6;
+  }
+
+  .present {
+    width: min(23%, 20svh);
+  }
+}
+
+/* Warm light the tree throws on the snow and the sky */
+.stage::before {
+  @apply pointer-events-none absolute top-[8%] left-1/2 h-[90%] w-[130%] max-w-3xl -translate-x-1/2;
+  content: "";
+  background: radial-gradient(closest-side, rgb(255 214 120 / 0.3), transparent);
+}
+
+.bulb {
+  transform-box: fill-box;
+}
+
+.starGlow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.72);
+  }
+}
+
+/* Santa leans out from behind the tree and keeps watching */
+.peek {
+  @apply cursor-pointer outline-none;
+  transform-box: fill-box;
+  transform-origin: 80% 100%;
+  animation:
+    peekIn 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) 0.9s both,
+    nod 3.2s ease-in-out 1.7s infinite;
+}
+
+.peek[data-talking="true"] {
+  animation:
+    peekIn 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) 0.9s both,
+    talk 0.7s ease-in-out 1.7s infinite;
+}
+
+.peek:focus-visible {
+  filter: drop-shadow(0 0 5px var(--color-gold)) drop-shadow(0 0 2px var(--color-gold));
+}
+
+@keyframes peekIn {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  to {
+    transform: translate(-56px, 0) rotate(-12deg);
+  }
+}
+
+@keyframes nod {
+  0%,
+  100% {
+    transform: translate(-56px, 0) rotate(-12deg);
+  }
+
+  50% {
+    transform: translate(-60px, -2px) rotate(-16deg);
+  }
+}
+
+@keyframes talk {
+  0%,
+  100% {
+    transform: translate(-64px, -2px) rotate(-12deg);
+  }
+
+  50% {
+    transform: translate(-66px, -5px) rotate(-19deg);
+  }
+}
+
+/* What Santa says, right above his hat */
+.bubbleSpot {
+  @apply pointer-events-none absolute z-20 -translate-y-full;
+}
+
+.bubble {
+  @apply relative flex flex-col gap-1 px-4 py-3 text-left leading-snug text-ink rounded-[1.4rem];
+  font-size: var(--font-size-note);
+  background: linear-gradient(180deg, #fff, #e9f0ff);
+  box-shadow:
+    0 16px 30px -10px rgb(3 6 24 / 0.6),
+    inset 0 2px 0 #fff;
+}
+
+.bubbleSpot[data-beside='true'] {
+  @apply translate-y-0;
+}
+
+.bubbleTail {
+  @apply absolute -bottom-2 -ml-2.5 size-5 rotate-45 rounded-[0.25rem];
+  background: #e9f0ff;
+}
+
+.bubbleSpot[data-beside='true'] .bubbleTail {
+  @apply top-7 -right-2 bottom-auto ml-0;
+  background: #f6f9ff;
+}
+
+.bubbleTitle {
+  @apply font-display leading-tight font-normal;
+  font-size: 1.0625rem;
+}
+
+.peekEyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s 2s infinite both;
+}
+
+@keyframes blink {
+  0%,
+  46%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  49% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starGlow,
+  .peekEyes {
+    animation: none;
+  }
+
+  .peek,
+  .peek[data-talking="true"] {
+    transform: translate(-56px, 0) rotate(-12deg);
+    animation: none;
+  }
+}

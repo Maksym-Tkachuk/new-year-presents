@@ -1,0 +1,36 @@
+@reference "tailwindcss";
+@reference "../../styles/theme.css";
+
+.dialog {
+  @apply fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-end justify-center overflow-hidden bg-transparent p-0 md:items-center;
+}
+
+.dialog[open] {
+  @apply flex;
+}
+
+.dialog::backdrop {
+  @apply bg-transparent;
+}
+
+.backdrop {
+  @apply absolute inset-0 bg-night-deep/65;
+  backdrop-filter: blur(8px);
+}
+
+.sheet {
+  @apply relative max-h-[94dvh] w-full max-w-md overflow-x-hidden overflow-y-auto px-6 pt-9 text-ink rounded-t-sheet shadow-sheet md:rounded-sheet;
+  background: linear-gradient(180deg, #fff 0%, #e9f0ff 100%);
+  border-top: 2px solid #fff;
+  padding-bottom: calc(1.75rem + env(safe-area-inset-bottom));
+}
+
+.close {
+  @apply absolute top-3 right-3 z-10 grid size-12 place-items-center text-ink rounded-pill hover:bg-frost/50;
+}
+
+/* Grab handle of the bottom sheet */
+.sheet::before {
+  @apply absolute top-2.5 left-1/2 h-1.5 w-11 -translate-x-1/2 bg-ink/15 rounded-pill md:hidden;
+  content: "";
+}
