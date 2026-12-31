@@ -330,3 +330,29 @@
     @apply mt-2;
   }
 }
+
+.twinkle {
+  animation: sparkle 2.6s linear infinite;
+}
+
+@keyframes sparkle {
+  15% {
+    opacity: 1;
+  }
+
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
+  }
+}
+
+/* The last question adds a title and a note: the photo gives them room on short screens */
+.reveal[data-step="confirm"] {
+  --picture-height: 16svh;
+}

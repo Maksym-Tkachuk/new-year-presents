@@ -245,9 +245,9 @@ export function ChristmasTree({ className, talking, onSantaClick, santaTop }: Ch
           fill="#fff"
           opacity="0"
           pointerEvents="none"
-        >
-          <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.15;0.35;1" dur="2.6s" begin={`${delay}s`} repeatCount="indefinite" />
-        </path>
+          className={styles.twinkle}
+          style={{ animationDelay: `${delay}s` }}
+        />
       ))}
     </svg>
   );

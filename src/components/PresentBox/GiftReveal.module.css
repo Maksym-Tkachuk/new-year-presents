@@ -153,6 +153,7 @@
 
   .picture {
     @apply mt-2;
-    height: 24svh;
+    height: var(--picture-height, 24svh);
+    transition: height 0.25s ease-out;
   }
 }

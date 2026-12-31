@@ -4,6 +4,8 @@
 @layer base {
   html {
     @apply bg-night-deep font-body text-snow antialiased;
+    /* Keeps Android browsers from recolouring the site in their dark mode */
+    color-scheme: only light;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }

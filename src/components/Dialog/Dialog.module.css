@@ -14,8 +14,8 @@
 }
 
 .backdrop {
-  @apply absolute inset-0 bg-night-deep/65;
-  backdrop-filter: blur(8px);
+  /* No blur: the moving scene behind would be blurred again on every frame */
+  @apply absolute inset-0 bg-night-deep/80;
 }
 
 .sheet {

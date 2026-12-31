@@ -29,7 +29,8 @@
     radial-gradient(ellipse 30% 40% at 50% 64%, #2ec4ff 0%, transparent 70%);
   filter: blur(48px);
   opacity: 0.42;
-  mix-blend-mode: screen;
+  /* Blurred once and then only moved: cheap for a phone */
+  will-change: transform;
   animation: drift 14s ease-in-out infinite alternate;
 }
 
@@ -101,17 +102,18 @@
 .flake[data-near="true"] {
   width: calc(var(--size) * 2.2);
   height: calc(var(--size) * 2.2);
-  filter: blur(2px);
+  background: radial-gradient(closest-side, #fff 35%, transparent);
+  box-shadow: none;
   opacity: 0.55;
 }
 
 @keyframes fall {
   50% {
-    transform: translate(calc(var(--drift) * -0.6), 52dvh);
+    transform: translate(calc(var(--drift) * -0.6), 52lvh);
   }
 
   to {
-    transform: translate(var(--drift), 104dvh);
+    transform: translate(var(--drift), 104lvh);
   }
 }
 
@@ -124,12 +126,84 @@
 
 @media (prefers-reduced-motion: reduce) {
   .flake,
-  .shooting {
+  .shooting,
+  .smoke,
+  .glint,
+  .sleigh {
     @apply hidden;
   }
 
   .aurora,
   .star {
     animation: none;
+  }
+}
+
+/* ---------- Small life in the village. Only transform and opacity move, so nothing is laid out again ---------- */
+
+.sleigh {
+  animation: sleigh 18s linear infinite;
+}
+
+@keyframes sleigh {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translate(730px, 120px);
+  }
+
+  66%,
+  94% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(990px, 52px);
+  }
+}
+
+.smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smoke 4.5s linear infinite;
+}
+
+@keyframes smoke {
+  from {
+    opacity: 0;
+    transform: scale(0.33);
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(14px, -46px) scale(1);
+  }
+}
+
+.glint {
+  animation: glint 3.4s linear infinite;
+}
+
+@keyframes glint {
+  12% {
+    opacity: 1;
+  }
+
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A phone shows a narrow piece of the sky: fewer stars and flakes look the same there */
+@media (max-width: 640px) {
+  .star:nth-of-type(2n),
+  .flake:nth-of-type(3n) {
+    @apply hidden;
   }
 }

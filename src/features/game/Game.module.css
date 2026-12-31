@@ -259,3 +259,10 @@
 .scoreTotal {
   @apply text-gold-light;
 }
+
+/* A phone with the address bar showing: the title moves up next to the sound button */
+@media (orientation: portrait) and (min-height: 641px) and (max-height: 760px) and (max-width: 480px) {
+  .title {
+    font-size: 1.3rem;
+  }
+}

@@ -27,9 +27,9 @@ export function GiftQuest() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={quest.phase}
-          initial={{ opacity: 0, scale: 0.94, filter: "blur(10px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          exit={{ opacity: 0, scale: 1.06, filter: "blur(10px)" }}
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 1.06 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
           {quest.phase === "welcome" && <WelcomeScreen onStart={startQuest} />}

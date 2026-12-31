@@ -83,8 +83,6 @@ export function Scene() {
         <circle cx="872" cy="66" r="4" fill="#f1e3b8" opacity="0.7" />
         {/* Santa's sleigh crosses the moon now and then */}
         <g className={styles.sleigh} fill="#1a2350" stroke="#1a2350" strokeLinecap="round" opacity="0">
-          <animateTransform attributeName="transform" type="translate" values="730 120; 730 120; 990 52" keyTimes="0;0.6;1" dur="18s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6;0.66;0.94;1" dur="18s" repeatCount="indefinite" />
           <g transform="rotate(-14)">
             {[0, 24].map((x) => (
               <g key={x} transform={`translate(${x} 0)`}>
@@ -116,11 +114,7 @@ export function Scene() {
           <g key={x} transform={`translate(${x} ${y}) scale(${scale})`}>
             <circle cx="0" cy="-16" r="46" fill="url(#scene-window)" />
             {[0, 1, 2].map((puff) => (
-              <circle key={puff} className={styles.smoke} cx="16.5" cy="-64" r="5" fill="#dfe8fb" opacity="0">
-                <animateTransform attributeName="transform" type="translate" values="0 0; 14 -46" dur="4.5s" begin={`${puff * 1.5}s`} repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0;0.55;0" dur="4.5s" begin={`${puff * 1.5}s`} repeatCount="indefinite" />
-                <animate attributeName="r" values="3;9" dur="4.5s" begin={`${puff * 1.5}s`} repeatCount="indefinite" />
-              </circle>
+              <circle key={puff} className={styles.smoke} cx="16.5" cy="-64" r="9" fill="#dfe8fb" opacity="0" style={{ animationDelay: `${puff * 1.5}s` }} />
             ))}
             <rect x="12" y="-60" width="9" height="22" fill="var(--color-ink)" />
             <rect x="-26" y="-34" width="52" height="38" fill={`var(--color-${wall})`} />
@@ -150,9 +144,7 @@ export function Scene() {
           <circle cy="-34" r="1.5" fill="#0b1433" />
         </g>
         {GLINTS.map(([x, y, delay]) => (
-          <path key={x} transform={`translate(${x} ${y})`} d="M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4Z" fill="#fff" opacity="0">
-            <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.12;0.3;1" dur="3.4s" begin={`${delay}s`} repeatCount="indefinite" />
-          </path>
+          <path key={x} transform={`translate(${x} ${y})`} d="M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4Z" fill="#fff" opacity="0" className={styles.glint} style={{ animationDelay: `${delay}s` }} />
         ))}
       </svg>
       {FLAKES.map((flake, index) => (
